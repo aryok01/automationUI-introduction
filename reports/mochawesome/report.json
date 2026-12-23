@@ -1,0 +1,258 @@
+{
+  "stats": {
+    "suites": 3,
+    "tests": 5,
+    "passes": 5,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-12-23T17:01:43.179Z",
+    "end": "2026-12-23T17:01:54.710Z",
+    "duration": 11531,
+    "testsRegistered": 5,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "489585de-1a0f-4c14-85b8-444e7726c17f",
+      "title": "",
+      "fullFile": "D:\\Aryo\\Course\\QADigitalSkola_Batch19\\test-webAuto1\\tugas-webAuto1.js",
+      "file": "\\tugas-webAuto1.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "1ae71fcd-1675-4a2a-bf5f-af1a248d7cd0",
+          "title": "Tugas Automatasi Web 1",
+          "fullFile": "D:\\Aryo\\Course\\QADigitalSkola_Batch19\\test-webAuto1\\tugas-webAuto1.js",
+          "file": "\\tugas-webAuto1.js",
+          "beforeHooks": [
+            {
+              "title": "\"before each\" hook in \"Tugas Automatasi Web 1\"",
+              "fullTitle": "Tugas Automatasi Web 1 \"before each\" hook in \"Tugas Automatasi Web 1\"",
+              "timedOut": false,
+              "duration": 399,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "driver = await openBrowser();",
+              "err": {},
+              "uuid": "436820c5-546e-4168-8636-71a7cbf31d02",
+              "parentUUID": "1ae71fcd-1675-4a2a-bf5f-af1a248d7cd0",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "afterHooks": [
+            {
+              "title": "\"after each\" hook in \"Tugas Automatasi Web 1\"",
+              "fullTitle": "Tugas Automatasi Web 1 \"after each\" hook in \"Tugas Automatasi Web 1\"",
+              "timedOut": false,
+              "duration": 38,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "if (driver) {\n  await driver.quit();\n  driver = null;\n}",
+              "err": {},
+              "uuid": "21b0bd1f-ba37-49ac-96fe-4a7048fab9e3",
+              "parentUUID": "1ae71fcd-1675-4a2a-bf5f-af1a248d7cd0",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "tests": [],
+          "suites": [
+            {
+              "uuid": "33839d82-71e1-4b61-904e-06be6302a584",
+              "title": "LOGIN TEST",
+              "fullFile": "D:\\Aryo\\Course\\QADigitalSkola_Batch19\\test-webAuto1\\tugas-webAuto1.js",
+              "file": "\\tugas-webAuto1.js",
+              "beforeHooks": [],
+              "afterHooks": [],
+              "tests": [
+                {
+                  "title": "TC_LOGIN_001 - Login menggunakan credential valid",
+                  "fullTitle": "Tugas Automatasi Web 1 LOGIN TEST TC_LOGIN_001 - Login menggunakan credential valid",
+                  "timedOut": false,
+                  "duration": 788,
+                  "state": "passed",
+                  "speed": "slow",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "await loginSuccessfully(driver, LOGIN_USERNAME, LOGIN_PASSWORD);\nassert.ok(true, \"User berhasil login\");",
+                  "err": {},
+                  "uuid": "fb2bda96-ac3e-4d6d-aa22-2c8e09f2fe67",
+                  "parentUUID": "33839d82-71e1-4b61-904e-06be6302a584",
+                  "isHook": false,
+                  "skipped": false
+                },
+                {
+                  "title": "TC_LOGIN_002 - Login menggunakan password salah",
+                  "fullTitle": "Tugas Automatasi Web 1 LOGIN TEST TC_LOGIN_002 - Login menggunakan password salah",
+                  "timedOut": false,
+                  "duration": 2277,
+                  "state": "passed",
+                  "speed": "slow",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "await openWebsite(driver);\nawait performLogin(driver, LOGIN_USERNAME, \"WrongPassword123!\");\n// Memastikan user tidak berhasil login\nconst errorDisplayed = await loginHasErrorMessage(driver);\n//console.log(\"Error message displayed:\", errorDisplayed);\nassert.strictEqual(errorDisplayed, true, \"Invalid username or password!\");",
+                  "err": {},
+                  "uuid": "e3ae702e-a0f2-4c22-afdc-9085f8ae31ef",
+                  "parentUUID": "33839d82-71e1-4b61-904e-06be6302a584",
+                  "isHook": false,
+                  "skipped": false
+                },
+                {
+                  "title": "TC_LOGIN_003 - Login dengan kedua kolom kosong",
+                  "fullTitle": "Tugas Automatasi Web 1 LOGIN TEST TC_LOGIN_003 - Login dengan kedua kolom kosong",
+                  "timedOut": false,
+                  "duration": 1179,
+                  "state": "passed",
+                  "speed": "slow",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "await openWebsite(driver);\n// Klik tombol Sign In tanpa mengisi field\nawait driver.findElement(By.id(\"sign-in-submit\")).click();\n// Memeriksa validasi form\nconst formValid = await isFormValid(driver);\nassert.strictEqual(\n  formValid,\n  false,\n  \"Form seharusnya tidak valid ketika kedua field kosong\",\n);",
+                  "err": {},
+                  "uuid": "594d94f1-53c6-4941-94a7-fb5efe51216f",
+                  "parentUUID": "33839d82-71e1-4b61-904e-06be6302a584",
+                  "isHook": false,
+                  "skipped": false
+                }
+              ],
+              "suites": [],
+              "passes": [
+                "fb2bda96-ac3e-4d6d-aa22-2c8e09f2fe67",
+                "e3ae702e-a0f2-4c22-afdc-9085f8ae31ef",
+                "594d94f1-53c6-4941-94a7-fb5efe51216f"
+              ],
+              "failures": [],
+              "pending": [],
+              "skipped": [],
+              "duration": 4244,
+              "root": false,
+              "rootEmpty": false,
+              "_timeout": 60000
+            },
+            {
+              "uuid": "f546e680-431f-428b-9803-902a9c3f2540",
+              "title": "ADD USER TEST",
+              "fullFile": "D:\\Aryo\\Course\\QADigitalSkola_Batch19\\test-webAuto1\\tugas-webAuto1.js",
+              "file": "\\tugas-webAuto1.js",
+              "beforeHooks": [],
+              "afterHooks": [],
+              "tests": [
+                {
+                  "title": "TC_USER_001 - Admin berhasil menambahkan user baru",
+                  "fullTitle": "Tugas Automatasi Web 1 ADD USER TEST TC_USER_001 - Admin berhasil menambahkan user baru",
+                  "timedOut": false,
+                  "duration": 2362,
+                  "state": "passed",
+                  "speed": "slow",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "await openAddUserPage(driver);\nconst randomUsername = generateRandomUsername();\nconst randomAge = generateRandomAge();\nawait fillAddUserForm(driver, randomUsername, randomAge);\nawait submitAddUser(driver);\nconst successMessage = await addUserSuccessfully(driver);\nassert.ok(successMessage, \"User baru berhasil ditambahkan\");",
+                  "err": {},
+                  "uuid": "fc7c1073-d6ea-4a8e-b14f-deaa70124a32",
+                  "parentUUID": "f546e680-431f-428b-9803-902a9c3f2540",
+                  "isHook": false,
+                  "skipped": false
+                },
+                {
+                  "title": "TC_USER_002 - Add User ditolak jika username sudah terdaftar",
+                  "fullTitle": "Tugas Automatasi Web 1 ADD USER TEST TC_USER_002 - Add User ditolak jika username sudah terdaftar",
+                  "timedOut": false,
+                  "duration": 2659,
+                  "state": "passed",
+                  "speed": "slow",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "await openAddUserPage(driver);\nawait fillAddUserForm(driver, \"arman\", generateRandomAge());\nawait submitAddUser(driver);\nconst errorDisplayed = await addUsernameHasErrorMessage(driver);\nassert.strictEqual(errorDisplayed, true, \"Username sudah terdaftar!\");",
+                  "err": {},
+                  "uuid": "1a809134-d5ae-41ac-8bc7-15188b85fd61",
+                  "parentUUID": "f546e680-431f-428b-9803-902a9c3f2540",
+                  "isHook": false,
+                  "skipped": false
+                }
+              ],
+              "suites": [],
+              "passes": [
+                "fc7c1073-d6ea-4a8e-b14f-deaa70124a32",
+                "1a809134-d5ae-41ac-8bc7-15188b85fd61"
+              ],
+              "failures": [],
+              "pending": [],
+              "skipped": [],
+              "duration": 5021,
+              "root": false,
+              "rootEmpty": false,
+              "_timeout": 60000
+            }
+          ],
+          "passes": [],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 0,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 60000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 60000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "12.0.3"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "report",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "8.1.1"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "reports/mochawesome",
+        "reportFilename": "report",
+        "html": "true",
+        "json": "true"
+      },
+      "version": "6.3.2"
+    }
+  }
+}
